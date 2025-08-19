@@ -1,0 +1,70 @@
+function [outputArg1,outputArg2] = get_power_factor(inputArg1,inputArg2)
+%GET_POWER_FACTOR Summary of this function goes here
+%   Detailed explanation goes here
+outputArg1 = inputArg1;
+outputArg2 = inputArg2;
+
+
+
+
+end
+
+function [freqSeq, fftSignal] = fourier_spectrum(signal, tout)
+timeLen                = length(tout);
+T_start                = tout(1);
+T_end                  = tout(end);
+freqSeq                = (- timeLen / 2 + 1 : timeLen / 2) / (T_end - T_start);
+freqShift              = (freqSeq(1) + freqSeq(end));
+if mod(length(freqSeq), 2) == 1
+  freqShift            = freqShift / 2;
+end
+freqSeq                = ifft(freqSeq - freqShift);
+
+if ~iscolumn(freqSeq)
+  freqSeq              = freqSeq';
+end
+
+fftSignal              = fft(signal);
+
+if ~iscolumn(fftSignal)
+  fftSignal            = fftSignal';
+end
+
+end
+
+function waveform = get_filtered_wave(freqSeq, fftSignal, centralFreq, bandwidth)
+freqLen = length(freqSeq);
+fftSeq  = zeros(size(fftSignal));
+for freqPnt = 1 : freqLen
+  if abs(freqSignal(freqPnt)) < centralFreq + bandwidth && abs(freqSignal(freqPnt)) > centralFreq + bandwidth
+    fftSeq(freqPnt) = fftSignal(freqPnt);
+  end
+end
+waveform = ifft(fftSeq);
+end
+
+function power_factor_calc(voltageWave, currentWave)
+
+waveformLen = length(voltageWave);
+
+calcTimes   = 0;
+effValVolt  = 0;
+effValCurr  = 0;
+
+for i = 1 : waveformLen
+  effValCurr = effValCurr + currentWave(i) ^ 2;
+  effValVolt = effValVolt + voltageWave(i) ^ 2;
+  calcTimes  = calcTimes + 1;
+end
+
+effValVolt    = sqrt(effValVolt / calcTimes);
+effValCurr    = sqrt(effValCurr / calcTimes);
+
+apparentPower = effValVolt * effValCurr;
+
+activePower   = 0;
+for i = 1 : waveformLen
+  activePower = activePower + 
+end
+
+end
